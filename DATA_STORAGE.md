@@ -20,7 +20,7 @@ where that data can live and explains the choice the code makes.
 | Option | Where the data lives | Phone + PC see the same data | Works offline | Cost | Verdict |
 |---|---|---|---|---|---|
 | **Browser storage only** (localStorage / IndexedDB) | Inside one browser on one device | No | Yes | Free | Fine for a demo; the browser can wipe it (iOS Safari clears site data after 7 days without a visit unless the app is installed to the home screen) |
-| **Cloudflare D1** (serverless SQLite) | Cloudflare's database, reached through Pages Functions | Yes | Needs a local cache (built in) | Free tier: 5 GB, 5M reads and 100k writes a day | **Chosen** |
+| **Cloudflare D1** (serverless SQLite) | Cloudflare's database, reached through the Worker | Yes | Needs a local cache (built in) | Free tier: 5 GB, 5M reads and 100k writes a day | **Chosen** |
 | Cloudflare KV | Key-value store | Yes | No | Free tier: 1k writes a day | Wrong shape: no queries, eventually consistent, so a set logged on the phone can take up to 60 s to show elsewhere |
 | Cloudflare R2 (store one JSON file) | Object storage | Yes | No | Free tier: 10 GB | Works as a backup target, but every change rewrites the whole file, and two devices can overwrite each other |
 | Durable Objects (SQLite) | One object per user | Yes | No | Free on Workers Free since 2025 | Strong consistency and good for real-time sync, but more code than this app needs |

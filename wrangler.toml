@@ -1,11 +1,14 @@
 name = "gym-log"
-pages_build_output_dir = "./public"
+main = "src/worker.js"
 compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "gym-log"
-database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"
+database_id = "99013ecb-0fb7-41c0-b74b-547d4ce4d7ed"
 
 [vars]
 # From Zero Trust > Access > Applications > your app. Leave empty only for local dev.
