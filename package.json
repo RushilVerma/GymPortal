@@ -1,0 +1,13 @@
+{
+  "name": "gym-log",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler pages dev",
+    "db:init:local": "wrangler d1 execute gym-log --local --file=schema.sql",
+    "db:init": "wrangler d1 execute gym-log --remote --file=schema.sql",
+    "deploy": "wrangler pages deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
